@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cibele Saque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fefefc;--ink:#000;--soft:#6b6a66;--block:#ebe9e3;--block2:#dedbd2;
+ --serif:"Newsreader",Georgia,serif;--sans:var(--serif);--script:"Mrs Saint Delafield","Snell Roundhand",cursive;--thin:"Newsreader",Georgia,serif;--name:"Newsreader","Baskerville",Georgia,serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ===== IMAGE SHADOW (one place for every image) =====
+   Soft drop shadow. Make it stronger/weaker here, or write --drop:0 0 0 transparent; to remove it. */
+:root{--drop:6px 8px 12px rgba(0,0,0,.2);--drop-clip:inset(0 -40px -40px 0)}
+.ph.has-img::after{content:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:300;font-size:1.2rem;line-height:1.65}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* loader: one line, name sits above it */
+#loader{position:fixed;inset:0;z-index:50;background:var(--paper);
+ transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+#loader.up{transform:translateY(-100%)}
+:root{--loader-texture:none}
+#loader .tex{position:absolute;inset:0;background:var(--loader-texture) center/cover,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .34 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") center/cover}
+#loader svg{position:absolute;inset:0;width:100%;height:100%}
+#loader path{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;shape-rendering:geometricPrecision;
+ stroke-dasharray:100;stroke-dashoffset:100;animation:draw 3.8s cubic-bezier(.5,.1,.3,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#loader h1{position:absolute;left:0;right:0;bottom:calc(50% + 4vh + 6mm);margin:0;text-align:center;font-family:var(--name);font-weight:300;
+ font-size:clamp(2.2rem,7vw,5rem);letter-spacing:.03em;line-height:1;opacity:0;animation:name 1.4s ease .9s forwards}
+@keyframes name{to{opacity:1}}
+
+/* header */
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:baseline;
+ padding:1.2rem clamp(1rem,3vw,2.5rem);color:#fff;mix-blend-mode:difference;font-family:var(--sans);font-weight:300;font-size:.95rem}
+header nav{display:flex;gap:clamp(1rem,3vw,2.2rem)}
+header .brand{font-family:var(--name);font-weight:300;font-size:1.3rem;letter-spacing:.02em;line-height:1;border-bottom:0}
+header a{padding-bottom:2px;border-bottom:1px solid transparent;transition:border-color .2s}
+header a:hover,header a:focus-visible{border-color:currentColor;outline:none}
+
+.ph{background:var(--block);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,var(--block2))}
+.ph span{position:relative;z-index:1;font-family:var(--sans);font-weight:300;font-size:.85rem;color:var(--soft);padding:.8rem 1rem}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:480px;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.hero .ph{position:absolute;inset:0}
+.hero .cap{position:absolute;left:clamp(1rem,3vw,2.5rem);bottom:clamp(1rem,3vw,2rem);margin:0;z-index:2;color:#fff;mix-blend-mode:difference;font-family:var(--sans);font-weight:300;font-size:.85rem}
+
+/* pinned stage: the screen stays still, images rise through it as you scroll */
+.stream{position:relative;z-index:1;height:500svh}
+.stage{position:sticky;top:0;height:100svh;min-height:480px;overflow:hidden;background:#fff}
+.item{position:absolute;top:0;left:var(--l);width:var(--w);aspect-ratio:var(--r);transform:translate3d(0,110vh,0);will-change:transform;
+ filter:drop-shadow(var(--drop));clip-path:var(--drop-clip)}
+.item .ph{position:absolute;inset:0}
+.item{--r:4/5}
+.item{--w:19vw}.n0{--l:9%;z-index:1}.n1{--l:65%;z-index:2}.n2{--l:38%;z-index:3}.n3{--l:72%;z-index:4}.n4{--l:9%;z-index:5}.n5{--l:56%;z-index:6}.n6{--l:33%;z-index:7}.n7{--l:72%;z-index:8}.n8{--l:9%;z-index:9}.n9{--l:56%;z-index:10}
+.ph.detail img{transform:scale(1.8);transform-origin:var(--o);object-position:var(--o)}
+
+/* the catalogue slides up over the pinned stage */
+.catalogue{--cat:55svh;position:relative;z-index:3;margin-top:calc(-1 * var(--cat));height:var(--cat);min-height:340px;display:grid;place-items:center;text-align:center;padding:2rem 1.5rem;background:var(--paper)}
+.catalogue div{max-width:30rem}
+.catalogue h2{font-weight:300;font-size:clamp(1.6rem,3.8vw,2.4rem);line-height:1.1;margin:0 0 1rem}
+.catalogue p{margin:0 0 2rem}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:300;font-size:.95rem;padding:.95rem 2rem;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--ink);outline:none}
+
+.top{position:relative}
+.about{position:relative;z-index:2;display:grid;place-items:center;background:var(--paper);padding:8rem 1.5rem 0}
+.about div{max-width:34rem}
+.about h2{font-weight:300;font-size:clamp(1.6rem,3.8vw,2.5rem);line-height:1.1;margin:0 0 2rem}
+.about p{margin:0 0 1.4rem;max-width:62ch}
+
+footer{position:relative;z-index:3;background:var(--paper);padding:4rem clamp(1rem,3vw,2.5rem) 5rem;font-family:var(--sans);font-weight:300;font-size:.95rem;color:var(--soft)}
+footer h2{font-family:var(--serif);font-weight:300;font-size:1.6rem;color:var(--ink);margin:0 0 .6rem}
+
+@media (max-width:760px){
+ .item{--w:39vw}.n0{--l:6%}.n1{--l:52%}.n2{--l:28%}.n3{--l:58%}.n4{--l:6%}.n5{--l:52%}.n6{--l:28%}.n7{--l:58%}.n8{--l:6%}.n9{--l:52%}
+ header .brand{display:none}
+ header{justify-content:flex-end}
+}
+@media (prefers-reduced-motion:reduce){
+ #loader{display:none}html{scroll-behavior:auto}
+ .stream{height:auto}
+ .stage{position:relative;height:auto;display:flex;flex-direction:column;gap:6rem;padding:6rem 1rem}
+ .item{position:relative;left:auto;width:min(80vw,28rem);transform:none;margin:0 auto}
+ .catalogue{margin-top:0}
+}
+
+.page{padding:9rem clamp(1rem,4vw,4rem) 4rem;max-width:1400px;margin:0 auto}
+.page h1{font-weight:300;font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.05;margin:0 0 2rem}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:300;font-size:.95rem;padding:.95rem 2rem;border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--ink);outline:none}
+.split{display:grid;grid-template-columns:clamp(220px,29vw,420px) 1fr;gap:clamp(3rem,13vw,13rem);align-items:start}
+.split .ph{aspect-ratio:3/4;position:sticky;top:6rem;filter:drop-shadow(var(--drop));clip-path:var(--drop-clip)}
+.split p{margin:0 0 1.4rem;max-width:56ch}
+form{display:grid;gap:1.6rem;max-width:36rem}
+label{display:grid;gap:.4rem;font-size:.95rem;color:var(--soft)}
+input,textarea{font:inherit;font-size:1.05rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:.5rem 0;border-radius:0;outline:none}
+textarea{min-height:9rem;resize:vertical}
+input:focus,textarea:focus{border-color:var(--soft)}
+#sent{font-size:.95rem;color:var(--soft);margin:0}
+/* language switch */
+.lang{display:inline-flex;gap:.45rem;align-items:baseline}
+.lang i{font-style:normal;opacity:.6}
+.lang button{all:unset;cursor:pointer;padding-bottom:2px;border-bottom:1px solid transparent;opacity:.6;transition:opacity .2s,border-color .2s}
+.lang button[aria-pressed="true"]{opacity:1;border-color:currentColor}
+.lang button:hover,.lang button:focus-visible{opacity:1}
+/* testimonies drift in from left and right */
+.guest{max-width:1100px;margin:0 auto;padding:9rem clamp(1rem,4vw,4rem) 28vh;overflow-x:clip}
+.guest h1{font-weight:300;font-style:italic;font-size:clamp(1.8rem,3.5vw,2.5rem);text-align:center;margin:0 0 14vh}
+.guest blockquote{margin:0 0 16vh;max-width:32rem;font-size:1.25rem;font-weight:300;line-height:1.65;opacity:0;will-change:transform,opacity}
+.guest blockquote:nth-child(even){margin-left:auto}
+.guest cite{display:block;margin-top:.8rem;font-style:normal;font-size:.95rem;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.guest blockquote{opacity:1!important;transform:none!important}}
+@media (max-width:760px){header nav{gap:.7rem}header{font-size:.78rem}.split{grid-template-columns:1fr}.split .ph{position:relative;top:0;width:min(75%,320px)}header .brand{display:none}header{justify-content:flex-end}}
+
+.view{display:none}.view.on{display:block}
+/* opening statement */
+#concept{padding:7rem 1.5rem 6rem;text-align:center}
+#concept div{max-width:36rem}
+#concept h2{font-style:italic;font-weight:300;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.3;text-wrap:balance;max-width:26rem;margin:0 auto 2.5rem}
+#concept p{font-weight:350;font-size:1.15rem;line-height:1.75;max-width:none;margin:0 0 1.2rem;text-wrap:pretty}
+.guest{max-width:1300px}
+.guest blockquote{width:fit-content;max-width:min(30rem,88%)}
+.guest blockquote:nth-child(even){text-align:right}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+#bar{position:fixed;top:0;right:3px;width:2px;background:#fff;mix-blend-mode:difference;z-index:40;pointer-events:none;opacity:.6}
+/* testimonies meet at a middle axis */
+.guest blockquote{width:calc(50% - 2rem);max-width:30rem;margin-left:0;margin-right:calc(50% + 2rem);text-align:right}
+@media (min-width:1100px){.guest blockquote:nth-child(odd){margin-left:calc(50% - 32rem)}}
+.guest blockquote:nth-child(even){margin-left:calc(50% + 2rem);margin-right:0;text-align:left}
+@media (max-width:760px){.guest blockquote,.guest blockquote:nth-child(even){width:85%;margin-right:auto;margin-left:0;text-align:left}.guest blockquote:nth-child(even){margin-left:auto;margin-right:0;text-align:right}}
+/* buttons: round and light */
+.btn{border-radius:999px;background:transparent;color:var(--ink);border:1px solid #bdbab0;padding:.8rem 2.2rem;font-weight:300}
+.btn:hover,.btn:focus-visible{background:var(--block);color:var(--ink);border-color:var(--ink)}
+/* about: portrait left, title and text to the right */
+.bio{max-width:1200px;display:grid;grid-template-columns:clamp(180px,22vw,280px) minmax(0,46rem);grid-template-rows:auto 1fr;justify-content:center;align-items:start;column-gap:clamp(1.5rem,3.5vw,3rem)}
+.bio .ph{grid-column:1;grid-row:1/span 2;aspect-ratio:3/4;margin-top:.55rem;filter:drop-shadow(var(--drop));clip-path:var(--drop-clip)}
+.bio h1{grid-column:2;grid-row:1;font-style:italic;line-height:1.1;margin:0 0 2.5rem;text-wrap:balance}
+.bio .cols{grid-column:2;grid-row:2}
+.bio .cols p{margin:0 0 1.4rem;text-wrap:pretty}
+@media (max-width:760px){.bio{grid-template-columns:1fr;grid-template-rows:none}.bio .ph{grid-column:1;grid-row:1;width:60%;margin:0 0 2rem}.bio h1{grid-column:1;grid-row:2}.bio .cols{grid-column:1;grid-row:3}}
+@media (min-width:761px){.bio .ph{position:relative;left:-1.5rem}}
+.stream .item img{filter:brightness(1.04)}
+/* testimony line breaking; long texts read flush left */
+.guest blockquote{text-wrap:pretty;hyphens:manual}
+.guest blockquote.long,.guest blockquote.long:nth-child(even){text-align:left;max-width:34rem;font-size:1.1rem;line-height:1.75}
+.guest blockquote.long cite{text-align:right}
+@media (min-width:1280px){.guest blockquote.long:nth-child(odd){margin-left:calc(50% - 36rem)}}
+.hero .ph img{filter:brightness(1.1)}
+/* warmer, lighter paper on the loading page */
+#loader .tex{filter:sepia(.07) brightness(1.02)}
+.bio .cols p{text-align:justify;text-wrap:pretty;hyphens:auto;hyphenate-limit-chars:8 4 4}
+@media (max-width:760px){.bio .cols p{text-align:left;hyphens:manual}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ###################################################################
+     #                                                                 #
+     #   1.  PAPER TEXTURE FOR THE LOADING PAGE  -  PUT THE LINK HERE  #
+     #                                                                 #
+     ################################################################### -->
+<script>
+window.LOADER_TEXTURE = "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/refs/heads/main/paper-texture.jpg";
+</script>
+
+<!-- ===================================================================
+     2.  YOUR IMAGES - put every link between the quotes, nothing else to touch.
+         Leave "" to keep the grey placeholder.
+         Use the direct GitHub link: https://raw.githubusercontent.com/.../file.jpg
+         Tip: JPG files under ~500 KB load much faster than big PNGs.
+     =================================================================== -->
+<script>
+window.LINKS = {
+  hero:   "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/e33c07838895f57adbf3c52ed01bee026e86953b/Main.jpg",   // first big full-screen image on the main page
+
+  photo1: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/1.jpg",              // images that scroll up on the main page
+  photo2: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/8.jpg",
+  photo3: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/3.jpg",
+  photo4: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/6.jpg",
+  photo5: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/2.jpg",
+  photo6: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/5.jpg",
+  photo7: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/4.jpg",
+  photo8: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/9.jpg",
+  photo9: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/7.jpg",
+  photo10: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/10.jpg",
+
+  portrait: "https://raw.githubusercontent.com/Iris2323-cloud/CS-depo/main/WhatsApp%20Image%202026-11-21%20at%2014.58.10.jpeg"         // artist photo on the About page
+};
+</script>
+
+<!-- ===================================================================
+     3.  TESTIMONIES - the text, then who said it, in English and Portuguese.
+         Add, remove or reorder freely; they alternate left / right.
+     =================================================================== -->
+<script>
+window.TESTIMONIES = [
+ {
+  "pt": {
+   "text": "O movimento sugerido por uma linha não acaba onde acaba a linha.",
+   "by": "D. C., 1998"
+  },
+  "en": {
+   "text": "The movement a line suggests does not end where the line ends.",
+   "by": "D. C., 1998"
+  }
+ },
+ {
+  "pt": {
+   "text": "Estas linhas não parecem ser apenas para serem vistas. Podem mesmo ser sentidas.",
+   "by": "F. M."
+  },
+  "en": {
+   "text": "These lines do not seem to be only for seeing. They can even be felt.",
+   "by": "F. M."
+  }
+ },
+ {
+  "pt": {
+   "text": "Contém algo que sustém, move e renova sucessivamente a possibilidade de um outro modo de olhar.",
+   "by": "A. C."
+  },
+  "en": {
+   "text": "It holds something that sustains, moves and keeps renewing the possibility of another way of seeing.",
+   "by": "A. C."
+  }
+ },
+ {
+  "pt": {
+   "text": "Janelas para estados vitais, onde a linha se move com uma leveza que parece fluir entre o visível e o inapreensível.",
+   "by": "A. C."
+  },
+  "en": {
+   "text": "Windows onto vital states, where the line moves with a lightness that seems to flow between the visible and the ungraspable.",
+   "by": "A. C."
+  }
+ },
+ {
+  "pt": {
+   "text": "Ao seguir estas linhas, senti que elas não terminam no papel, mas continuam dentro de mim.",
+   "by": ""
+  },
+  "en": {
+   "text": "Following these lines, I felt they do not end on the paper but carry on inside me.",
+   "by": ""
+  }
+ },
+ {
+  "pt": {
+   "text": "É lindo como as linhas podem fazer tanto.",
+   "by": "Países Baixos"
+  },
+  "en": {
+   "text": "It is beautiful how much lines can do.",
+   "by": "Netherlands"
+  }
+ },
+ {
+  "pt": {
+   "text": "Entrelaçados elegantes e incisivos!",
+   "by": "Itália"
+  },
+  "en": {
+   "text": "Elegant, incisive interweavings!",
+   "by": "Italy"
+  }
+ },
+ {
+  "pt": {
+   "text": "Neste caso, diante desta obra, diante deste trabalho, o melhor é, não dizer nada. Limitar-se a ‘receber’, a ‘apreciar’, a compreender... que o movimento sugerido por uma linha não acaba onde acaba a linha. Que a ‘impressão’ ou ‘expressão’ provocada por uma cor, não acaba quando acaba a cor... E aqui estão as linhas silenciosas e as cores gestuais que me levam a pensar... Pensar! Este gesto artístico que Cibele sugere faz-nos pensar e comunicar connosco próprios... Por isso, às vezes, é necessário não dizer nada! Esperar para onde o Gesto | Linha | Cor vai, e segui-lo... deixar-me conduzir por um ‘movimento’ que virá depois, que terá continuidade... como um eco... A linha de Cibele. Esta ‘simples’ linha de Cibele, tem por trás uma ‘causa’ muito justa e um trabalho muito bem elaborado. Está muito além, muito mais longe, do que aqueles que só veem o princípio e o fim de uma linha ou a atenuação de uma cor. Para conseguir entender o trabalho de Cibele, é necessário: apreciar, receber, sentir, perceber e finalmente pensar, para poder admirar... Em silêncio, sem dizer nada... Como se está numa sala de concertos!... Com respeito.",
+   "by": "D. C., 1998"
+  },
+  "en": {
+   "text": "In this case, before this work, the best thing is to say nothing. Simply to ‘receive’, to ‘appreciate’, to understand... that the movement a line suggests does not end where the line ends. That the ‘impression’ or ‘expression’ a colour provokes does not end when the colour ends... And here are the silent lines and gestural colours that lead me to think... To think! This artistic gesture that Cibele suggests makes us think and communicate with ourselves... That is why it is sometimes necessary to say nothing! To wait and see where Gesture | Line | Colour goes, and follow it... to let myself be led by a ‘movement’ that will come afterwards, that will continue... like an echo... Cibele’s line. Behind this ‘simple’ line of Cibele’s there is a very just ‘cause’ and very well developed work. It is far beyond, much further, than those who see only the beginning and end of a line or the fading of a colour. To understand Cibele’s work one must appreciate, receive, feel, perceive and finally think, in order to admire... In silence, saying nothing... As one does in a concert hall!... With respect.",
+   "by": "D. C., 1998"
+  }
+ },
+ {
+  "pt": {
+   "text": "Os desenhos de Cibele são como janelas para estados vitais, onde a linha se move com uma leveza que parece fluir entre o visível e o inapreensível. Cada traço transmite sinergia, envolve. Convidando-nos a uma contemplação que se torna ao mesmo tempo um perguntar. Acontece aos poucos como se acompanhássemos o movimento silencioso do próprio gesto que o criou. A relação entre as linhas, abre leitura sobre leitura. Contém algo que sustém, move e renova sucessivamente a possibilidade de um outro modo de olhar. Desenho que permite sentir a linha não apenas como sugestão de forma, mas como apontamento do encontro com o momento profundo.",
+   "by": "A. C."
+  },
+  "en": {
+   "text": "Cibele’s drawings are like windows onto vital states, where the line moves with a lightness that seems to flow between the visible and the ungraspable. Each stroke conveys synergy, it draws you in, inviting a contemplation that becomes at the same time a questioning. It happens little by little, as if we were following the silent movement of the very gesture that made it. The relationship between the lines opens reading upon reading. It holds something that sustains, moves and keeps renewing the possibility of another way of seeing. Drawing that lets us feel the line not only as a suggestion of form, but as a note of the encounter with the profound moment.",
+   "by": "A. C."
+  }
+ },
+ {
+  "pt": {
+   "text": "Há algo de vivencial ao contemplar estas linhas. Vislumbres de traços com existência própria colocados no interior da linha, enquanto no conjunto se compõem como forma. O leve unido ao intemporal. Uma aparente simplicidade do traço, profundo que comove. Uma experiência fora do comum, clara, mas complexa. Contém o subtil, mas também o firme. Instantes da vida humana. Uma linguagem de linhas em constante sugestão de movimento. O silêncio e o espaço exterior que fica entre os quadros, chegam a parecer integrados nos desenhos. O registo do que se move, ou o que suspendem, é marcante.",
+   "by": "F. M."
+  },
+  "en": {
+   "text": "There is something lived in contemplating these lines. Glimpses of strokes with a life of their own placed within the line, while together they compose a form. Lightness joined to the timeless. An apparent simplicity of stroke, deep and moving. An uncommon experience, clear yet complex. It holds the subtle, but also the firm. Instants of human life. A language of lines constantly suggesting movement. The silence and the outer space between the pictures come to seem part of the drawings. The record of what moves, or what they hold suspended, is striking.",
+   "by": "F. M."
+  }
+ }
+];
+
+/* start downloading the most important files immediately, before the page is built */
+(function(){
+ var root=document.documentElement;
+ if(window.LOADER_TEXTURE)root.style.setProperty('--loader-texture','url("'+window.LOADER_TEXTURE+'")');
+ [[window.LINKS.hero,'high'],[window.LOADER_TEXTURE,'high']].forEach(function(a){
+  if(!a[0])return;var l=document.createElement('link');l.rel='preload';l.as='image';l.href=a[0];l.fetchPriority=a[1];document.head.appendChild(l);
+ });
+})();
+</script>
+
+<!-- ===================================================================
+     4.  TEXT IN BOTH LANGUAGES - every sentence on the site lives here.
+         "en" = English, "pt" = Portugues. Edit the words between the quotes;
+         keep the key (the part before the colon) as it is.
+     =================================================================== -->
+<script>
+window.TEXT = {
+ en: {
+  "nav.testimonies":"Echoes", "nav.about":"About", "nav.contact":"Contact",
+  "hero.cap":"Title of work, year, medium",
+  "concept.h":"Line as gesture, movement, expression and thought.",
+  "concept.p1":"Between the visible and the intangible, a search to make the dynamic nature of form, and the continuity between being and world, felt and perceived through drawing.",
+  "concept.p2":"Line as a matter of research and creation.",
+  "cat.h":"Artworks, catalogues and publications",
+  "cat.p":"For information and requests.",
+  "cat.btn":"Enquire", "cat.subject":"General enquiry",
+  "about.p1":"She grew up in Lisbon, Portugal, in close contact with the National Society of Fine Arts, the AP architecture studio, the Portuguese Cinematheque - Museum of Cinema, and the botanical gardens. As a visual artist, she trained in Painting, Aesthetics, and History of Contemporary Art at the National Society of Fine Arts in Lisbon, and in Sculpture at the European Academy of Florence - Accademia d'Arte Bianca Capelo, in Italy. She holds a degree in Visual Education from ESEL and a PhD in Media Art from the Lusófona University of Humanities and Technologies in Lisbon.",
+  "about.p2":"Driven by a particular fascination with the expressive nature of the line and the visual dynamics of human gesture, she develops a path that articulates artistic creation, research, and teaching, prioritizing the study of the dynamic line. Her artistic practice focuses on visual syntheses of movement, human gesture, and landscape, exploring the relationships between form, movement, and environment.",
+  "about.p3":"She chooses drawing as a sensitive territory for observation, thought, and experimentation, seeking to deepen the understanding of the line in motion in its expressive, temporal, and relational dimensions. She develops studies on the line as a sensitive material for reflection on being in relation to the world.",
+  "about.h":"Visual artist",
+  "about.p4":"Between the visible and the intangible, she explores the expression of the ephemeral, the journey of movement, and the subtlety of dynamic balances. A line in expression, a transport of the sensible, in the apparent stillness of an instant in permanent transformation.",
+  "testi.h":"Echoes",
+  "concept.p3":"Between human gesture and landscape, the passage of movement, the subtlety of dynamic balances and the temporality of an instant in permanent transformation.",
+  "about.p5":"Since 1989, she has exhibited drawings, paintings and illustrations in solo and group exhibitions across Portugal, including LÍNEA-LIGNUM and the BIALE 25 International Biennial of Alentejo. In 2017, she illustrated the book O Mistério do Quarto Escuro, uma história do cinema contada às crianças (The Mystery of the Dark Room: A History of Cinema for Children).",
+  "contact.h":"Contact",
+  "form.name":"Name", "form.email":"Email", "form.message":"Message", "form.send":"Send message",
+  "form.sent":"Opening your email app… if nothing opens, write to cibelesaque.art@gmail.com.",
+  "form.subject":"Message from", "form.from":"From"
+ },
+ pt: {
+  "nav.testimonies":"Ecos", "nav.about":"Sobre", "nav.contact":"Contacto",
+  "hero.cap":"Título da obra, ano, técnica",
+  "concept.h":"A linha como gesto, movimento, expressão e pensamento.",
+  "concept.p1":"Por entre o visível e o intangível, uma procura de tornar sensível e percetível, através do desenho, a natureza dinâmica da forma e a continuidade entre o ser e o mundo.",
+  "concept.p2":"A linha enquanto matéria de investigação e criação.",
+  "cat.h":"Obras, catálogos e publicações",
+  "cat.p":"Para informações e pedidos.",
+  "cat.btn":"Solicite", "cat.subject":"Pedido de informação",
+  "about.p1":"Cresceu em Lisboa, Portugal, em estreito contacto com a Sociedade Nacional de Belas Artes, o atelier de arquitetura AP, a Cinemateca Portuguesa - Museu do Cinema e os jardins botânicos. Enquanto artista plástica, formou-se em Pintura, Estética e História da Arte Contemporânea na Sociedade Nacional de Belas Artes de Lisboa, e em Escultura na Academia Europeia de Florença - Accademia d'Arte Bianca Capelo, em Itália. É licenciada em Educação Visual pela ESEL e doutorada em Arte dos Media pela Universidade Lusófona de Humanidades e Tecnologias de Lisboa.",
+  "about.p2":"Movida por um particular fascínio pela natureza expressiva da linha e pela dinâmica visual do gesto humano, desenvolve um percurso que articula criação artística, investigação e ensino, privilegiando o estudo da linha dinâmica. A sua prática artística centra-se em sínteses visuais do movimento, do gesto humano e da paisagem, explorando as relações entre forma, movimento e meio envolvente.",
+  "about.p3":"Escolhe o desenho como território sensível de observação, pensamento e experimentação, procurando aprofundar a compreensão da linha em movimento nas suas dimensões expressiva, temporal e relacional. Desenvolve estudos sobre a linha como matéria sensível para a reflexão sobre o ser em relação com o mundo.",
+  "about.h":"Artista plástica",
+  "about.p4":"Entre o visível e o intangível, explora a expressão do efémero, o percurso do movimento e a subtileza dos equilíbrios dinâmicos. Uma linha em expressão, um transporte do sensível, na aparente quietude de um instante em permanente transformação.",
+  "testi.h":"Ecos",
+  "concept.p3":"Entre o gesto humano e a paisagem, a travessia do mover, a subtileza dos equilíbrios dinâmicos e a temporalidade de um instante em permanente transformação.",
+  "about.p5":"Desde 1989 expõe desenho, pintura e ilustração em mostras individuais e coletivas em diversas cidades de Portugal, entre elas LÍNEA-LIGNUM e Bienal BIALE 25. Em 2017 ilustrou o livro O Mistério do Quarto Escuro, uma história do cinema contada às crianças.",
+  "contact.h":"Contacto",
+  "form.name":"Nome", "form.email":"Email", "form.message":"Mensagem", "form.send":"Enviar mensagem",
+  "form.sent":"A abrir a sua aplicação de email… se nada abrir, escreva para cibelesaque.art@gmail.com.",
+  "form.subject":"Mensagem de", "form.from":"De"
+ }
+};
+</script>
+
+
+<div id="loader" aria-hidden="true">
+ <div class="tex"></div>
+ <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+  <path pathLength="100" d="M-40 430 C 520 386, 920 528, 1480 484"/>
+ </svg>
+ <h1>Cibele Saque</h1>
+</div>
+
+<header>
+ <a class="brand" href="#home">Cibele Saque</a>
+ <nav>
+  <a href="#about" data-t="nav.about">About</a>
+  <a href="#testimonies" data-t="nav.testimonies">Testimonies</a>
+  <a href="#contact" data-t="nav.contact">Contact</a>
+  <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="pt">PT</button><i>/</i><button type="button" data-lang="en">EN</button></span>
+ </nav>
+</header>
+
+<main id="top">
+<div class="view" id="v-home">
+<section class="hero">
+  <div class="ph" data-img="hero"></div>
+  
+ </section>
+
+ <div class="top">
+   <section class="about" id="concept">
+    <div>
+     <h2 data-t="concept.h">The idea behind the work</h2>
+     <p data-t="concept.p1">Placeholder text for the concept of the works. This is where Cibele’s way of seeing is explained: how a single line becomes a figure, a landscape or a gesture.</p>
+     <p data-t="concept.p2">Placeholder paragraph about her practice, her materials, and how the paintings and cutouts speak to each other.</p>
+     <p data-t="concept.p3"></p>
+    </div>
+   </section>
+   <section class="stream" id="gallery" aria-label="Gallery">
+    <div class="stage">
+     <div class="item n0" data-s="-0.55" data-e="1.60"><div class="ph" data-img="photo1"></div></div>
+     <div class="item n1" data-s="-0.45" data-e="1.55"><div class="ph" data-img="photo2"></div></div>
+     <div class="item n2" data-s="-0.04" data-e="2.11"><div class="ph" data-img="photo3"></div></div>
+     <div class="item n3" data-s="0.45" data-e="2.45"><div class="ph" data-img="photo4"></div></div>
+     <div class="item n4" data-s="0.90" data-e="3.05"><div class="ph" data-img="photo5"></div></div>
+     <div class="item n5" data-s="1.35" data-e="3.35"><div class="ph" data-img="photo8"></div></div>
+     <div class="item n6" data-s="1.80" data-e="3.95"><div class="ph" data-img="photo6"></div></div>
+     <div class="item n7" data-s="2.25" data-e="4.25"><div class="ph" data-img="photo7"></div></div>
+     <div class="item n8" data-s="2.70" data-e="4.85"><div class="ph" data-img="photo9"></div></div>
+     <div class="item n9" data-s="3.15" data-e="5.15"><div class="ph" data-img="photo10"></div></div>
+    </div>
+   </section>
+   <section class="catalogue" aria-labelledby="cat-h">
+    <div>
+     <h2 id="cat-h" data-t="cat.h">Request the catalogue</h2>
+     <p data-t="cat.p">Placeholder description of the catalogue: what it contains, how many works, and how it will be sent.</p>
+     <a class="btn" id="cat-btn" href="mailto:cibelesaque.art@gmail.com?subject=General%20enquiry" data-t="cat.btn">Enquire</a>
+    </div>
+   </section>
+ </div>
+</div>
+<div class="view" id="v-testimonies">
+ <div class="guest"><h1 data-t="testi.h"></h1><div id="testi"></div></div>
+</div>
+
+<div class="view" id="v-about">
+<div class="page bio">
+  <div class="ph" data-img="portrait"><span>Portrait of Cibele</span></div>
+  <h1 data-t="about.h"></h1>
+  <div class="cols">
+   <p data-t="about.p1"></p>
+   <p data-t="about.p2"></p>
+   <p data-t="about.p3"></p>
+   <p data-t="about.p4"></p>
+   <p data-t="about.p5"></p>
+  </div>
+</div>
+</div>
+<div class="view" id="v-contact">
+<div class="page">
+ <h1 data-t="contact.h">Contact</h1>
+ <form id="f">
+  <label><span data-t="form.name">Name</span><input name="name" required autocomplete="name"></label>
+  <label><span data-t="form.email">Email</span><input name="email" type="email" required autocomplete="email"></label>
+  <label><span data-t="form.message">Message</span><textarea name="message" required></textarea></label>
+  <div><button class="btn" type="submit" data-t="form.send">Send message</button></div>
+  <p id="sent" role="status"></p>
+ </form>
+</div>
+</div>
+<footer>
+ <h2 data-t="contact.h">Contact</h2>
+ <a href="#contact">cibelesaque.art@gmail.com</a>
+</footer>
+</main>
+
+<script>
+(function(){
+ var body=document.body, loader=document.getElementById('loader');
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function finish(){loader.classList.add('up');setTimeout(function(){body.classList.remove('locked');loader.style.display='none'},1150)}
+ if(reduce||(location.hash&&location.hash!=='#home')){body.classList.remove('locked');loader.style.display='none'}else{setTimeout(finish,4800)}
+})();
+
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var stream=document.querySelector('.stream'),els=[].slice.call(stream.querySelectorAll('[data-s]')),cur=null,running=false;
+ function frame(){
+  if(!document.getElementById("v-home").classList.contains("on")){running=false;cur=null;return}
+  var vh=innerHeight,target=-stream.getBoundingClientRect().top/vh+1;
+  cur=cur===null?target:cur+(target-cur)*.085;              /* lower = softer glide */
+  if(Math.abs(target-cur)<.001)cur=target;
+  els.forEach(function(el){
+   var st=+el.dataset.s,t=Math.max(0,Math.min(1,(cur-st)/(el.dataset.e-st)));
+   el.style.transform='translate3d(0,'+(vh-t*(vh+el.offsetHeight+40)).toFixed(1)+'px,0)';
+  });
+  if(cur!==target)requestAnimationFrame(frame);else running=false;
+ }
+ function req(){if(!running){running=true;requestAnimationFrame(frame)}}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',function(){setTimeout(req,60)});
+ req();
+})();
+
+
+
+
+/* Opens the visitor's email app with the message filled in. To send straight from the page instead,
+   set the form's action to a form service (e.g. Formspree) and remove this script. */
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();
+ var d=new FormData(this),body=T('form.from')+': '+d.get('name')+' ('+d.get('email')+')\n\n'+d.get('message');
+ location.href='mailto:cibelesaque.art@gmail.com?subject='+encodeURIComponent(T('form.subject')+' '+d.get('name'))+'&body='+encodeURIComponent(body);
+ document.getElementById('sent').textContent=T('form.sent');
+});
+
+(function(){
+ var L=window.LINKS||{};
+ function put(ph,hi){
+  var url=L[ph.dataset.img];if(!url)return;
+  var im=new Image();im.alt='';im.decoding='async';if(hi)im.fetchPriority='high';
+  im.onload=function(){ph.classList.add('has-img');var sp=ph.querySelector('span');if(sp)sp.style.display='none';ph.appendChild(im)};
+  if(hi)im.onerror=rest;
+  im.src=url;return im;
+ }
+ var done=false;
+ function rest(){
+  if(done)return;done=true;
+  [].forEach.call(document.querySelectorAll('[data-img]:not([data-img="hero"])'),function(ph){put(ph,false)});
+ }
+ var hero=document.querySelector('[data-img="hero"]');
+ if(hero&&L.hero){var im=put(hero,true);var o=im.onload;im.onload=function(){o();rest()};setTimeout(rest,2500)}else rest();
+ [].forEach.call(document.querySelectorAll('video[data-video]'),function(v){
+  var url=L[v.dataset.video];if(url){v.src=url;v.onerror=function(){v.style.display='none'}}else v.style.display='none';
+ });
+})();
+
+(function(){
+ var box=document.getElementById('testi');if(!box)return;
+  function build(){
+  box.innerHTML='';
+  (window.TESTIMONIES||[]).forEach(function(t,i){
+   var v=t[window.LANG]||t.en||t;
+   var q=document.createElement('blockquote');
+   var p=document.createElement('span');p.textContent='\u201c'+v.text+'\u201d';q.appendChild(p);
+   if(v.text.length>300)q.className='long';
+   if(v.by){var c=document.createElement('cite');c.textContent=v.by;q.appendChild(c)}
+   box.appendChild(q);
+  });
+ update();
+ }
+ addEventListener('langchange',build);
+ function update(){
+  if(!document.getElementById('v-testimonies').classList.contains('on'))return;
+  var vh=innerHeight;
+  [].forEach.call(box.children,function(q,i){
+   var r=q.getBoundingClientRect();
+   var inn=Math.max(0,Math.min(1,(vh-r.top)/(vh*.4))),out=Math.max(0,Math.min(1,r.bottom/(vh*.25)));
+   q.style.opacity=Math.min(inn,out).toFixed(3);
+   q.style.transform='translate3d('+((i%2?1:-1)*(1-inn)*90).toFixed(1)+'px,0,0)';
+  });
+ }
+ function req(){requestAnimationFrame(update)}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',function(){setTimeout(req,60)});
+})();
+(function(){
+ var names={home:'',testimonies:'nav.testimonies',about:'nav.about',contact:'nav.contact'};
+ function title(){var h=location.hash.slice(1);if(!(h in names))h='home';var n=names[h]&&window.T?T(names[h]):'';document.title=(n?n+' — ':'')+'Cibele Saque'}
+ function route(){
+  var h=location.hash.slice(1);if(!(h in names))h='home';
+  [].forEach.call(document.querySelectorAll('.view'),function(v){v.classList.toggle('on',v.id==='v-'+h)});
+  [].forEach.call(document.querySelectorAll('.view.on video'),function(v){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){})});
+  title();
+  scrollTo({top:0,behavior:'instant'});
+  dispatchEvent(new Event('resize'));
+ }
+ addEventListener('hashchange',route);addEventListener('langchange',title);route();
+})();
+
+/* language engine: picks PT or EN, fills every data-t element, remembers the choice */
+(function(){
+ var TXT=window.TEXT||{};
+ window.T=function(k){var d=TXT[window.LANG]||TXT.en||{};return d[k]!=null?d[k]:((TXT.en||{})[k]||k)};
+ function apply(){
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=T(el.getAttribute('data-t'))});
+  var cb=document.getElementById('cat-btn');if(cb)cb.href='mailto:cibelesaque.art@gmail.com?subject='+encodeURIComponent(T('cat.subject'));
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===window.LANG?'true':'false')});
+  document.documentElement.lang=window.LANG;
+ }
+ function set(l,save){
+  window.LANG=TXT[l]?l:'en';
+  if(save){try{localStorage.setItem('lang',window.LANG)}catch(e){}}
+  apply();dispatchEvent(new Event('langchange'));
+ }
+ var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+ var start=saved||((navigator.language||'en').toLowerCase().indexOf('pt')===0?'pt':'en');
+ [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){set(b.dataset.lang,true)})});
+ set(start,false);
+})();
+</script>
+<div id="bar" aria-hidden="true"></div>
+<script>
+(function(){
+ var b=document.getElementById('bar');
+ function u(){var h=document.documentElement.scrollHeight,v=innerHeight,len=Math.max(30,v*v/h);
+  b.style.display=h>v+2&&!document.body.classList.contains('locked')?'':'none';
+  b.style.height=len+'px';b.style.transform='translateY('+(scrollY/(h-v||1)*(v-len))+'px)'}
+ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
+ new ResizeObserver(u).observe(document.body);
+ new MutationObserver(u).observe(document.body,{attributes:true,attributeFilter:['class']});u();
+})();
+</script>
+</body>
+</html>
